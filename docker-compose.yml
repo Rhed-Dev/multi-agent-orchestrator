@@ -1,0 +1,12 @@
+# Optional infrastructure. The framework runs fully in-process by default;
+# start Redis only if you want the RedisBus backend (set REDIS_URL accordingly).
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
